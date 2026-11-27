@@ -7,25 +7,19 @@
   "refresh_minutes": 30,
   "bluetooth_address": "EB:76:6C:92:D6:E3",
   "components": [
-    "oa_tasks_quarter",
     "codex",
-    "zelda_ocarina"
+    "gemini"
   ],
   "component_layout": [
-    {
-      "id": "oa_tasks_quarter",
-      "x": 200,
-      "y": 0
-    },
     {
       "id": "codex",
       "x": 0,
       "y": 0
     },
     {
-      "id": "zelda_ocarina",
+      "id": "gemini",
       "x": 200,
-      "y": 141
+      "y": 0
     }
   ]
 }

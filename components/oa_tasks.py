@@ -17,6 +17,7 @@ FIELDS = ("id", "task_name", "manager", "project", "task_type", "priority", "tas
 _fetch_lock = threading.Lock()
 _cache = {}
 CACHE_TTL = 20  # 只需覆盖同一轮更新，避免多个 OA 组件各自启动浏览器。
+FINISHED_STATUSES = ('已完成', '已取消', '已终止', '已关闭')
 
 
 def get_tasks(username, password, size):
@@ -165,8 +166,8 @@ def format_number(value):
 
 
 def ordered_tasks(tasks):
-    active = [item for item in tasks if item.get('task_status') not in ('已完成', '已取消', '已终止')]
-    closed = [item for item in tasks if item.get('task_status') in ('已完成', '已取消', '已终止')]
+    active = [item for item in tasks if item.get('task_status') not in FINISHED_STATUSES]
+    closed = [item for item in tasks if item.get('task_status') in FINISHED_STATUSES]
     return active + closed
 
 
@@ -185,7 +186,7 @@ def draw_tasks(tasks, cfg, size):
         d.text((5, 48), fit(d, '任务数据不可用', body, width - 10), font=body, fill=BLACK)
         return im
     if size == 'quarter':
-        unfinished = sum(item.get('task_status') not in ('已完成', '已取消', '已终止') for item in tasks)
+        unfinished = sum(item.get('task_status') not in FINISHED_STATUSES for item in tasks)
         completed = sum(item.get('task_status') == '已完成' for item in tasks)
         not_started = sum(item.get('task_status') == '未开始' for item in tasks)
         in_progress = sum(item.get('task_status') == '进行中' for item in tasks)
@@ -200,7 +201,7 @@ def draw_tasks(tasks, cfg, size):
         summary = f'未开始 {not_started}  进行中 {in_progress}'
         d.text((5, 110), fit(d, summary, small, width - 10), font=small, fill=BLACK)
         return im
-    active = [item for item in tasks if item.get('task_status') not in ('已完成', '已取消', '已终止')]
+    active = [item for item in tasks if item.get('task_status') not in FINISHED_STATUSES]
     items = ordered_tasks(tasks)
     summary = f'待处理 {len(active)}  ·  共 {len(tasks)}'
     d.text((5, 31), fit(d, summary, small, width - 10), font=small, fill=accent if active else BLACK)
@@ -222,7 +223,7 @@ def draw_tasks(tasks, cfg, size):
         display_date = date[5:] if size == 'half' and len(date) == 10 else date
         prefix = status + (f' 截止{display_date}' if display_date else '')
         suffix = f'SP:{sp} 工期:{duration}'
-        color = accent if status not in ('已完成', '已取消', '已终止') else BLACK
+        color = accent if status not in FINISHED_STATUSES else BLACK
         d.text((5, y + 23), fit(d, prefix, small, width - 10), font=small, fill=color)
         d.text((5, y + 42), fit(d, suffix, small, width - 10), font=small, fill=color)
         if i + 1 < min(capacity, len(items)):
