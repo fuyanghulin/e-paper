@@ -30,13 +30,14 @@ def get_tasks(username, password, size):
             page = context.new_page()
             page.set_default_timeout(90000)
             page.goto(OA_URL, wait_until="domcontentloaded", timeout=90000)
-            login = page.get_by_placeholder("请输入用户名/手机号/邮箱")
+            login = page.locator('input:not([type="password"]):not([type="hidden"])[placeholder*="请输入"]').first
+            pwd = page.locator('input[type="password"][placeholder*="请输入"]').first
             menu = page.get_by_text("项目管理", exact=True).first
             deadline = time.monotonic() + 90
             while not menu.is_visible():
-                if login.is_visible():
+                if login.is_visible() and pwd.is_visible():
                     login.fill(username)
-                    page.get_by_placeholder("请输入密码").fill(password)
+                    pwd.fill(password)
                     page.get_by_text("立即登录", exact=True).click()
                     break
                 if time.monotonic() > deadline:

@@ -7,17 +7,23 @@
   "refresh_minutes": 30,
   "bluetooth_address": "EB:76:6C:92:D6:E3",
   "components": [
-    "codex",
-    "gemini"
+    "gemini",
+    "pet_corgi",
+    "oa_tasks_quarter"
   ],
   "component_layout": [
     {
-      "id": "codex",
+      "id": "gemini",
       "x": 0,
       "y": 0
     },
     {
-      "id": "gemini",
+      "id": "pet_corgi",
+      "x": 200,
+      "y": 141
+    },
+    {
+      "id": "oa_tasks_quarter",
       "x": 200,
       "y": 0
     }
